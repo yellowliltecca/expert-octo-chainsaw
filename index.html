@@ -1085,7 +1085,7 @@ dialog.dialog{overscroll-behavior:contain}
 .copy-fallback{display:block;width:100%;min-height:100px;margin-top:8px;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#161616;font:400 16px/1.5 var(--body);resize:vertical}
 .copy-fallback[hidden]{display:none}
 .review-arrow:disabled{opacity:.42;cursor:default}
-#coaches .coach-slides{touch-action:pan-y}
+#coaches .coach-slides{touch-action:pan-y pinch-zoom}
 #coaches .coach-name-line>span{overflow-wrap:anywhere}
 @media(max-width:920px){
  html{scroll-padding-top:12px}
@@ -1253,7 +1253,7 @@ dialog.dialog{overscroll-behavior:contain}
 </div>
 </div>
 <div aria-label="Карусель отзывов посетителей клуба" class="review-carousel">
-<div class="review-track" id="reviewTrack" tabindex="0">
+<div class="review-track" id="reviewTrack" tabindex="0" role="region" aria-label="Отзывы посетителей">
 <article class="review-card"><div class="review-card-top"><span class="review-source">Яндекс Карты</span></div><p class="review-text">Отмечает активные занятия, внимательных тренеров и то, что дети с удовольствием ходят в клуб.</p><div class="review-author"><span class="review-avatar">А</span><span><b>Александра Хуршудова</b><small>Отзыв на Яндекс Картах</small></span></div></article>
 <article class="review-card"><div class="review-card-top"><span class="review-source">Яндекс Карты</span></div><p class="review-text">Положительно оценивает спортивный комплекс и условия, которые созданы для занятий.</p><div class="review-author"><span class="review-avatar">Э</span><span><b>Элбек Матякубов</b><small>Отзыв на Яндекс Картах</small></span></div></article>
 <article class="review-card"><div class="review-card-top"><span class="review-source">Яндекс Карты</span></div><p class="review-text">Рассказывает, что сыну нравится вольная борьба и подход тренера к занятиям.</p><div class="review-author"><span class="review-avatar">Х</span><span><b>Хаджи</b><small>Отзыв на Яндекс Картах</small></span></div></article>
@@ -1482,7 +1482,13 @@ if(heroVideo){
  if(reduced.addEventListener)reduced.addEventListener('change',syncHeroVideo);
 }
 const mapToggle=document.querySelector('.map-toggle');
-if(mapToggle){const panel=mapToggle.closest('.map-panel');mapToggle.addEventListener('click',()=>{const active=panel.classList.toggle('is-map-active');mapToggle.setAttribute('aria-pressed',String(active));mapToggle.textContent=active?'Выключить карту':'Включить карту'});}
+if(mapToggle){
+ const panel=mapToggle.closest('.map-panel'),frame=panel.querySelector('iframe'),mobile=window.matchMedia('(max-width: 920px)');
+ function mapState(active){panel.classList.toggle('is-map-active',active);mapToggle.setAttribute('aria-pressed',String(active));mapToggle.textContent=active?'Выключить карту':'Включить карту';if(frame)frame.tabIndex=mobile.matches&&!active?-1:0;}
+ mapToggle.addEventListener('click',()=>mapState(!panel.classList.contains('is-map-active')));
+ if(mobile.addEventListener)mobile.addEventListener('change',()=>mapState(false));
+ mapState(false);
+}
 const coachTouch=document.querySelector('.coach-slides');
 if(coachTouch){
  let gesture=null;
