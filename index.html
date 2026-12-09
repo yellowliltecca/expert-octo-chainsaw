@@ -946,41 +946,75 @@ html{scroll-padding-top:76px}
 @media(max-width:640px){.coaches-heading{align-items:flex-start}.coach-card{grid-template-columns:1fr;border-radius:15px}.coach-portrait{min-height:0;aspect-ratio:4/4.15}.coach-info{padding:21px;gap:12px}.coach-info h3{font-size:34px}.coach-achievements{font-size:13px}.coach-book{margin-top:3px}.club-schedule-row strong{font-size:18px}.club-unified-price{min-height:230px}.club-unified-price strong{font-size:clamp(56px,17vw,92px)}}
 
 
-/* Coach showcase — stable shared cinematic background, true transparent HD portraits. */
-#coaches.coach-showcase{position:relative;isolation:isolate;width:100%;max-width:100%;overflow:hidden;background:#0b0b0c;color:#fff;padding:clamp(32px,4vw,62px) 0 24px!important}
-#coaches.coach-showcase::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.12) 48%,transparent 77%),url('assets/coaches/background-hd.webp') center center/cover no-repeat;pointer-events:none}
-#coaches .coach-stage{position:relative;display:block;width:100%;max-width:1500px;margin:0 auto;padding-inline:clamp(20px,5vw,80px);box-sizing:border-box}
-#coaches .coach-stage-label{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+
+/* Coach showcase — cinematic full-bleed composition with fixed shared background. */
+#coaches.coach-showcase{position:relative;isolation:isolate;width:100%;max-width:100%;overflow:hidden;background:#090909;color:#fff;padding:clamp(24px,3vw,48px) 0 0!important}
+#coaches.coach-showcase::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 2% 92%,#a8001c50 0%,transparent 42%),linear-gradient(90deg,#090909eb 0%,#090909b0 32%,#09090938 61%,#09090912 100%),url('assets/coaches/background-hd.webp') center center/cover no-repeat;pointer-events:none}
+#coaches .coach-stage{position:relative;display:block;width:100%;max-width:1600px;margin:0 auto;padding-inline:clamp(24px,6vw,96px);box-sizing:border-box}
+#coaches .coach-stage-label{position:relative;z-index:4;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 #coaches .coach-stage-label .kicker{color:#ff484f}
-#coaches .coach-stage-label h2{font:700 19px/1.1 var(--display);letter-spacing:.025em;color:#fff}
-#coaches .coach-switcher{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-#coaches .coach-switch{min-height:42px;padding:8px 20px;background:#121212a8;border:1px solid #ffffff50;color:#fff;font:700 14px/1.2 var(--display);letter-spacing:.04em}
+#coaches .coach-stage-label h2{font:700 19px/1.1 var(--display);letter-spacing:.025em;color:#fff;margin:0}
+#coaches .coach-switcher{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+#coaches .coach-switch{min-height:44px;padding:8px 22px;background:#121212a8;border:1px solid #ffffff50;color:#fff;font:700 14px/1.2 var(--display);letter-spacing:.04em;border-radius:999px;transition:background .22s,border-color .22s}
 #coaches .coach-switch[aria-pressed=true]{background:#e21d2b;border-color:#e21d2b}
 #coaches .coach-switch:hover{border-color:#ff515a}
 #coaches .coach-slides{display:grid;grid-template-columns:minmax(0,1fr);position:relative;width:100%;min-width:0}
-#coaches .coach-slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"copy portrait";align-items:stretch;width:100%;min-width:0;min-height:clamp(525px,46vw,665px);gap:clamp(12px,2.1vw,35px)}
+#coaches .coach-slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"copy portrait";align-items:stretch;width:100%;min-width:0;min-height:clamp(650px,50vw,830px);gap:clamp(12px,1.8vw,28px)}
 #coaches .coach-slide[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
-#coaches .coach-info{grid-area:copy;position:relative;z-index:2;min-width:0;max-width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(10px,1vw,17px);padding:24px 0}
+#coaches .coach-slide:not([hidden]) .coach-info,#coaches .coach-slide:not([hidden]) .coach-portrait{animation:coach-enter .38s cubic-bezier(.2,.7,.25,1) both}
+@keyframes coach-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#coaches .coach-info{grid-area:copy;position:relative;z-index:2;min-width:0;max-width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(10px,1.05vw,17px);padding:30px 0 108px}
 #coaches .coach-info::before{content:"[ НАШ ТРЕНЕР ]  ·  БОЙЦОВСКИЙ КЛУБ ЛЕГЕНДА";font:800 11px/1.5 var(--body);letter-spacing:.065em;color:#c5c5c5}
-#coaches .coach-info h3{order:0;max-width:100%;font:700 clamp(42px,5.1vw,85px)/.99 var(--display);letter-spacing:-.025em;color:#fff;overflow-wrap:anywhere;white-space:normal;margin:0}
-#coaches .coach-role{order:1;font:700 clamp(21px,2.1vw,37px)/1.12 var(--display);color:#ff3b43;text-transform:uppercase;max-width:100%;white-space:normal;overflow-wrap:normal}
-#coaches .coach-achievements{order:2;color:#e0e0e0;margin:0;padding:0 0 0 19px;font:500 clamp(13px,1.1vw,17px)/1.65 var(--body);max-width:100%}
+#coaches .coach-info h3{order:0;max-width:100%;font:700 clamp(52px,6.6vw,112px)/.93 var(--display);letter-spacing:-.037em;color:#fff;overflow-wrap:normal;white-space:normal;margin:0;text-transform:uppercase}
+#coaches #coach-islam .coach-info h3{font-size:clamp(46px,5.75vw,98px)}
+#coaches #coach-gadzhi .coach-info h3{font-size:clamp(78px,9vw,150px)}
+#coaches .coach-role{order:1;font:700 clamp(23px,2.4vw,43px)/1.08 var(--display);color:#ff353f;text-transform:uppercase;max-width:100%;white-space:normal;overflow-wrap:normal;margin:0}
+#coaches .coach-achievements{order:2;color:#e8e8e8;margin:0;padding:0 0 0 19px;font:500 clamp(14px,1.13vw,18px)/1.58 var(--body);max-width:100%}
 #coaches .coach-achievements li+li{margin-top:3px}
 #coaches .coach-achievements li::marker{color:#ef343e}
-#coaches .coach-motto{order:3;font:700 clamp(16px,1.35vw,22px)/1.3 var(--display);color:#fff;letter-spacing:.02em}
-#coaches .coach-motto b{color:#f1323d;margin:0 3px}
-#coaches .coach-time{order:4;color:#d0d0d0;font:800 12px/1.5 var(--body);margin:0;padding:0}
-#coaches .coach-book{order:5;min-height:48px;width:auto;max-width:100%;white-space:normal;padding:12px 25px;border-radius:999px;background:#e21d2b;border-color:#e21d2b;font-size:15px}
+#coaches .coach-motto{order:3;font:700 clamp(18px,1.5vw,25px)/1.3 var(--display);color:#fff;letter-spacing:.02em;margin:0}
+#coaches .coach-motto b{color:#f1323d;margin:0 4px}
+#coaches .coach-time{order:4;color:#d0d0d0;font:800 13px/1.5 var(--body);margin:0;padding:0}
+#coaches .coach-book{order:5;min-height:52px;width:auto;max-width:100%;white-space:normal;padding:12px 29px;border-radius:999px;background:#e21d2b;border-color:#e21d2b;font-size:16px}
 #coaches .coach-book:hover{background:#b71924;border-color:#b71924}
 #coaches .coach-portrait{grid-area:portrait;position:relative;min-width:0;min-height:0;aspect-ratio:auto;background:none!important;overflow:visible;isolation:auto;align-self:stretch}
-#coaches .coach-portrait img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 10px 24px #0005);border:0;border-radius:0;background:transparent}
-#coaches .coach-controls{position:relative;z-index:3;display:flex;align-items:center;gap:14px;margin-top:8px}
-#coaches .coach-controls button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:#101010b0;border:1px solid #ffffff55;font-size:22px}
+#coaches .coach-portrait img{position:absolute;inset:auto;left:50%;bottom:0;transform:translateX(-50%);width:auto;height:calc(100% + 42px);max-width:none;max-height:none;object-fit:contain;object-position:center bottom;mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 10px 24px #0005);border:0;border-radius:0;background:transparent}
+#coaches .coach-controls{position:absolute;left:clamp(24px,6vw,96px);bottom:49px;z-index:4;display:flex;align-items:center;gap:14px;margin:0}
+#coaches .coach-controls button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:#101010b0;border:1px solid #ffffff55;font-size:22px;border-radius:999px}
 #coaches .coach-controls button:hover{background:#e21d2b;border-color:#e21d2b}
 #coaches .coach-controls span{font-size:12px;font-weight:800;letter-spacing:.15em}
-#coaches .coach-note{margin-top:12px;color:#c0c0c0;font-size:11px}
-@media(min-width:721px) and (max-width:1000px){#coaches .coach-stage{padding-inline:clamp(24px,4vw,40px)}#coaches .coach-slide{gap:12px;min-height:540px}#coaches .coach-info h3{font-size:clamp(40px,5.2vw,55px)}#coaches .coach-info{gap:12px}}
-@media(max-width:720px){#coaches.coach-showcase{padding:30px 0 24px!important}#coaches.coach-showcase::before{background:linear-gradient(0deg,#080809f2 4%,#080809b0 48%,#08080912 100%),url('assets/coaches/background-hd.webp') 66% center/cover no-repeat}#coaches .coach-stage{padding-inline:18px}#coaches .coach-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:15px}#coaches .coach-switch{width:100%;min-width:0;padding:10px 8px}#coaches .coach-slide{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "copy";grid-template-rows:clamp(280px,91vw,430px) 1fr;min-height:0;gap:0}#coaches .coach-portrait{height:100%;width:100%}#coaches .coach-info{min-height:0;justify-content:flex-start;gap:12px;padding:14px 0 20px}#coaches .coach-info h3{font-size:clamp(40px,11vw,65px)}#coaches .coach-role{font-size:clamp(22px,6.4vw,31px)}#coaches .coach-achievements{font-size:14px}#coaches .coach-book{width:100%}#coaches .coach-controls{margin-top:4px}}
+#coaches .coach-note{position:absolute;left:clamp(24px,6vw,96px);bottom:20px;z-index:4;margin:0;color:#c0c0c0;font-size:11px;max-width:50%}
+@media(min-width:721px) and (max-width:1100px){
+ #coaches .coach-stage{padding-inline:clamp(24px,4vw,48px)}
+ #coaches .coach-slide{gap:12px;min-height:620px}
+ #coaches .coach-info h3{font-size:clamp(43px,5.9vw,68px)}
+ #coaches #coach-islam .coach-info h3{font-size:clamp(38px,5.1vw,58px)}
+ #coaches #coach-gadzhi .coach-info h3{font-size:clamp(64px,8vw,100px)}
+ #coaches .coach-role{font-size:clamp(21px,2.3vw,30px)}
+ #coaches .coach-info{gap:12px}
+ #coaches .coach-portrait img{height:calc(100% + 16px);left:56%}
+ #coaches .coach-controls,#coaches .coach-note{left:clamp(24px,4vw,48px)}
+}
+@media(max-width:720px){
+ #coaches.coach-showcase{padding:26px 0 22px!important}
+ #coaches.coach-showcase::before{background:radial-gradient(ellipse at 5% 90%,#8d001b40,transparent 55%),linear-gradient(0deg,#080809f2 4%,#080809b0 48%,#08080912 100%),url('assets/coaches/background-hd.webp') 66% center/cover no-repeat}
+ #coaches .coach-stage{padding-inline:18px}
+ #coaches .coach-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+ #coaches .coach-switch{width:100%;min-width:0;padding:10px 8px}
+ #coaches .coach-slide{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "copy";grid-template-rows:clamp(340px,100vw,520px) 1fr;min-height:0;gap:0}
+ #coaches .coach-portrait{height:100%;width:100%;overflow:hidden;mask-image:linear-gradient(#000 87%,transparent)}
+ #coaches .coach-portrait img{height:100%;max-width:100%;left:50%;bottom:0}
+ #coaches .coach-info{min-height:0;justify-content:flex-start;gap:12px;padding:14px 0 20px}
+ #coaches .coach-info h3{font-size:clamp(46px,11.8vw,76px)}
+ #coaches #coach-islam .coach-info h3{font-size:clamp(40px,10vw,68px)}
+ #coaches #coach-gadzhi .coach-info h3{font-size:clamp(66px,15vw,98px)}
+ #coaches .coach-role{font-size:clamp(22px,6.4vw,32px)}
+ #coaches .coach-achievements{font-size:14px}
+ #coaches .coach-book{width:100%}
+ #coaches .coach-controls{position:relative;left:auto;bottom:auto;margin-top:4px}
+ #coaches .coach-note{position:relative;left:auto;bottom:auto;margin-top:10px;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){#coaches .coach-slide:not([hidden]) .coach-info,#coaches .coach-slide:not([hidden]) .coach-portrait{animation:none!important}}
 
 </style>
 
