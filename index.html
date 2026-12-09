@@ -1071,11 +1071,136 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em}
 @media(max-width:920px){.bar .links a{font-family:var(--body);font-size:14px;font-weight:600}}
 @media(max-width:720px){#coaches .coach-switch{font-size:16px}#coaches .coach-book{font-size:18px}}
 
+
+/* Mobile QA: touch targets, narrow layouts, accessible controls and iOS form behavior. */
+.hero{background:#08090b url('assets/club-photos/07-club-exterior.webp') center/cover no-repeat!important}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body:has(dialog[open]){overflow:hidden}
+dialog.dialog{overscroll-behavior:contain}
+.dialog .close{min-width:44px;min-height:44px;display:grid;place-items:center;line-height:1}
+.dialog.gallery-modal{padding:14px}
+.dialog.gallery-modal .close{position:relative;z-index:2;margin:0 0 10px 10px}
+.dialog.gallery-modal img{clear:both;width:100%;height:auto;max-height:70vh;max-height:70dvh;object-fit:contain}
+.copy-fallback{display:block;width:100%;min-height:100px;margin-top:8px;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#161616;font:400 16px/1.5 var(--body);resize:vertical}
+.copy-fallback[hidden]{display:none}
+.review-arrow:disabled{opacity:.42;cursor:default}
+#coaches .coach-slides{touch-action:pan-y}
+#coaches .coach-name-line>span{overflow-wrap:anywhere}
+@media(max-width:920px){
+ html{scroll-padding-top:12px}
+ .section{scroll-margin-top:12px}
+ body{min-width:0}
+ .bar .nav{gap:7px;min-height:68px;padding:8px clamp(12px,4vw,24px)}
+ .bar .brand{min-width:0;flex:0 1 auto}
+ .bar .nav>.btn{display:inline-flex!important;min-height:44px;flex-shrink:0;font-size:15px;padding:8px 13px;margin-left:auto}
+ .bar .menu{display:block;min-width:44px;min-height:44px;flex-shrink:0;font-size:12px;padding:8px 10px;margin-left:0}
+ .bar .links{left:12px;right:12px;top:100%;width:auto;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .bar .links a{min-height:44px;display:flex;align-items:center;padding:11px 5px}
+ .hero .actions .btn{font-size:17px;min-height:48px}
+ .direction-accordion{display:flex;flex-direction:column;height:auto;gap:8px;max-width:620px;width:100%}
+ .direction-card,.direction-card.is-active{flex:none;width:100%;height:58px;border-radius:13px;transition:height .45s cubic-bezier(.2,.8,.2,1);scroll-margin-top:12px}
+ .direction-card.is-active{height:clamp(320px,64vw,400px)}
+ .direction-rail-label{left:18px;top:50%;bottom:auto;transform:translateY(-50%);writing-mode:horizontal-tb;font-size:14px;letter-spacing:.045em}
+ .direction-copy{left:16px;right:16px;bottom:18px;max-width:none}
+ .direction-copy h3{font-size:clamp(31px,7vw,42px);line-height:1}
+ .direction-description{font-size:14px;line-height:1.55;max-width:100%}
+ .direction-actions{gap:8px;margin-top:14px}
+ .direction-cta,.direction-more{min-height:44px;padding:9px 14px;font-size:16px;color:#fff}
+ .review-track{touch-action:auto;overscroll-behavior-x:contain;min-width:0}
+ .review-arrow{min-height:44px!important;font-size:12px!important}
+ .faq-question{min-height:56px;font-size:15px}
+ .faq-answer,.faq-intro>p:not(.kicker){font-size:14px;line-height:1.65}
+ .lead-form input,.lead-form select,.select-list select{font-size:16px!important;min-height:48px;width:100%;min-width:0;max-width:100%}
+ .lead-submit{min-height:48px;font-size:14px}
+ .lead-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+ .contact-actions-new a{min-height:60px}
+ .contact-actions-new b{font-size:14px}
+ .contact-actions-new small{font-size:12px;overflow-wrap:normal}
+ .contact-call-light{display:inline-flex;align-items:center;min-height:44px;font-size:14px;overflow-wrap:anywhere}
+ .map-open{min-height:44px;font-size:12px}
+ .map-panel iframe{pointer-events:none}
+ .map-panel.is-map-active iframe{pointer-events:auto}
+ .map-toggle{position:absolute;left:8px;top:8px;z-index:2;min-height:44px;padding:8px 12px;border:0;border-radius:999px;background:#111;color:#fff;font:600 12px var(--body)}
+ dialog.dialog{width:min(calc(100vw - 24px),490px);max-width:100%;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .dialog h3{overflow-wrap:anywhere}
+ .dialog .btn{min-height:48px;font-size:17px;white-space:normal}
+ .dialog .notice{overflow-wrap:anywhere}
+}
+@media(min-width:921px){.map-toggle{display:none}}
+@media(max-width:640px){
+ .hero{min-height:max(520px,100svh)}
+ .hero-layout{min-height:inherit;padding:88px 16px 36px}
+ .hero h1{font-size:clamp(31px,9.2vw,48px);line-height:.96;overflow-wrap:normal}
+ .hero-copy{font-size:12px;letter-spacing:.08em}
+ .hero-directions{font-size:10px;letter-spacing:.04em;line-height:1.8}
+ .hero .actions{margin-top:22px}
+ .hero .actions .btn{font-size:18px}
+ .stat p{font-size:10px;line-height:1.35;overflow-wrap:normal}
+ .stat{padding-inline:6px}
+ .schedule-card,.price-card{min-width:0;padding:20px 16px}
+ .club-schedule-row{gap:8px}
+ .club-schedule-row strong{font-size:22px}
+ .club-schedule-row small{font-size:12px;line-height:1.35}
+ .club-schedule-time{flex:0 0 auto}
+ .schedule-note{font-size:12px;line-height:1.55}
+ .schedule-button{width:100%;white-space:normal;min-height:48px}
+ .club-unified-price{padding:20px 14px;min-height:215px;gap:12px}
+ .club-unified-price strong{font-size:clamp(48px,15vw,80px);max-width:100%}
+ .club-unified-price>p:first-child,.club-unified-price small{font-size:12px}
+ .price-cta{min-height:48px;font-size:14px}
+ .review-track{margin-right:0;padding:8px 2px 16px;scroll-padding-inline:2px}
+ .review-card{flex:0 0 min(92%,340px);min-height:235px;max-width:100%;padding:18px 16px}
+ .review-text{font-size:15px}
+ .contact-form-copy,.gym-heading>p,.reviews-intro>p:last-child{font-size:14px;line-height:1.6}
+ .contact-actions-new{grid-template-columns:1fr!important}
+ .footnote{font-size:12px}
+}
+@media(max-width:420px){
+ .bar .nav>.btn{font-size:13px;padding:8px 10px}
+ .bar .menu{padding:8px 9px}
+ .bar .brand strong{font-size:20px}
+ .direction-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .direction-actions button{width:100%}
+ .direction-card.is-active{height:350px}
+ .club-schedule-row strong{font-size:20px}
+ #coaches .coach-switch{min-height:46px;font-size:17px}
+ #coaches .coach-info h3{font-size:clamp(40px,11vw,56px)}
+ #coaches #coach-islam .coach-info h3{font-size:clamp(34px,9.5vw,47px)}
+ #coaches #coach-gadzhi .coach-info h3{font-size:clamp(56px,15vw,80px)}
+ #coaches .coach-slide{grid-template-rows:clamp(310px,99vw,420px) 1fr}
+ #coaches .coach-info::before{font-size:10px;letter-spacing:0}
+ #coaches .coach-role{font-size:clamp(22px,6.1vw,30px)}
+ #coaches .coach-book{min-height:48px}
+ #coaches .coach-note{font-size:12px}
+}
+@media(max-width:350px){
+ .bar .nav{padding-inline:10px;gap:5px}
+ .bar .brand .brand-kicker{font-size:6px}
+ .bar .brand strong{font-size:18px}
+ .bar .nav>.btn{font-size:12px;padding-inline:9px}
+ .bar .menu{font-size:11px;padding-inline:8px}
+ .stats{padding-inline:12px}
+ .stat p{font-size:9px}
+ .rating-card{gap:10px;padding:14px}
+ .rating-value{font-size:43px}
+}
+@media(max-width:920px) and (orientation:landscape) and (max-height:500px){
+ .hero{min-height:100svh}
+ .hero-layout{padding:82px 22px 24px;min-height:100svh}
+ .hero h1{font-size:clamp(34px,6vw,57px);margin:10px 0}
+ .hero-copy{font-size:11px}
+ .hero-directions{margin-top:9px}
+ .hero .actions{flex-direction:row;width:min(100%,520px);margin-top:15px}
+ .hero .actions .btn{flex:1;min-width:0;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.direction-card,.review-track{transition:none!important}}
+
 </style>
 
-</head><body><a class="skip" href="#main">К содержимому</a><header class="bar"><div class="wrap nav"><a aria-label="Бойцовский клуб Легенда" class="brand" href="#main"><span class="brand-kicker">БОЙЦОВСКИЙ КЛУБ</span><strong>ЛЕГЕНДА</strong></a><nav aria-label="Навигация" class="links" id="navlinks"><a href="#directions">Направления</a><a href="#about">О клубе</a><a href="#training">Занятия</a><a href="#coaches">Тренеры</a><a href="#schedule">Расписание</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><button class="btn" data-book="">Записаться</button><button aria-controls="navlinks" aria-expanded="false" class="menu">Меню</button></div></header><main id="main"><section aria-label="Бойцовский клуб Легенда в Энгельсе" class="hero">
-<video aria-hidden="true" autoplay="" class="hero-video" loop="" muted="" playsinline="" poster="assets/club-photos/07-club-exterior.webp" preload="metadata">
-<source src="assets/legenda_site_background_50s.mp4" type="video/mp4"/>
+</head><body><a class="skip" href="#main">К содержимому</a><header class="bar"><div class="wrap nav"><a aria-label="Бойцовский клуб Легенда" class="brand" href="#main"><span class="brand-kicker">БОЙЦОВСКИЙ КЛУБ</span><strong>ЛЕГЕНДА</strong></a><nav aria-label="Навигация" class="links" id="navlinks"><a href="#directions">Направления</a><a href="#about">О клубе</a><a href="#training">Занятия</a><a href="#coaches">Тренеры</a><a href="#schedule">Расписание</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><button class="btn" data-book="">Записаться</button><button type="button" aria-controls="navlinks" aria-expanded="false" class="menu">Меню</button></div></header><main id="main"><section aria-label="Бойцовский клуб Легенда в Энгельсе" class="hero">
+<video aria-hidden="true" class="hero-video" loop="" muted="" playsinline="" poster="assets/club-photos/07-club-exterior.webp" preload="none">
+<source data-src="assets/legenda_site_background_50s.mp4" type="video/mp4"/>
 </video>
 <div aria-hidden="true" class="hero-shade"></div>
 <div class="hero-layout">
@@ -1209,7 +1334,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em}
 <option>Бокс</option><option>ММА</option><option>Карате</option><option>Вольная борьба</option><option>Кикбоксинг</option><option>Самбо</option><option>Женский бокс</option>
 </select>
 <button class="lead-submit" type="submit">Скопировать заявку </button>
-<p aria-live="polite" class="lead-status" id="leadStatus" role="status">Онлайн-отправка заявок не подключена: сообщение формируется на вашем устройстве.</p>
+<p aria-live="polite" class="lead-status" id="leadStatus" role="status">Онлайн-отправка заявок не подключена: сообщение формируется на вашем устройстве.</p><textarea class="copy-fallback" id="leadFallback" readonly hidden aria-label="Текст заявки"></textarea>
 </form>
 <a class="contact-call-light" href="tel:+79658893502">Или позвонить: +7 (965) 889-35-02</a>
 </div>
@@ -1222,13 +1347,21 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em}
 <a href="tel:+79658893502"><b>Позвонить</b><small>+7 (965) 889-35-02</small></a>
 <a href="https://yandex.com/maps/org/boytsovskiy_klub/118154895362/" rel="noopener" target="_blank"><b>Яндекс Карты</b><small>Карточка клуба</small></a>
 </div>
-<div class="map-panel"><iframe allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://yandex.ru/map-widget/v1/?ll=46.124411%2C51.493105&amp;z=17&amp;pt=46.124411%2C51.493105%2Cpm2rdm" title="Карта проезда к бойцовскому клубу Легенда, Энгельс, улица Маяковского, 11"></iframe><a class="map-open" href="https://yandex.ru/maps/?rtext=~51.493105%2C46.124411&amp;rtt=auto" rel="noopener" target="_blank">Построить маршрут </a></div>
+<div class="map-panel"><button type="button" class="map-toggle" aria-pressed="false">Включить карту</button><iframe allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://yandex.ru/map-widget/v1/?ll=46.124411%2C51.493105&amp;z=17&amp;pt=46.124411%2C51.493105%2Cpm2rdm" title="Карта проезда к бойцовскому клубу Легенда, Энгельс, улица Маяковского, 11"></iframe><a class="map-open" href="https://yandex.ru/maps/?rtext=~51.493105%2C46.124411&amp;rtt=auto" rel="noopener" target="_blank">Построить маршрут </a></div>
 </div>
 </div>
 </section>
 </main><footer class="footer"><div class="wrap"><div class="foot-top"><span>ЭНГЕЛЬС / МАЯКОВСКОГО, 11</span><a href="tel:+79658893502">+7 (965) 889-35-02</a><a href="#main">В начало</a></div><div class="bigword">БОЙЦОВСКИЙ КЛУБ ЛЕГЕНДА</div><p class="footnote">© <span id="year">2026</span> Бойцовский клуб Легенда · <a href="https://yandex.com/maps/org/boytsovskiy_klub/118154895362/" rel="noopener" target="_blank">Данные организации: Яндекс Карты</a></p></div></footer>
-<dialog class="dialog" id="sportDialog"><button aria-label="Закрыть" class="close" data-close="">×</button><p class="kicker">[ направление ]</p><h3 id="sportTitle"></h3><p id="sportText"></p><button class="btn" id="sportBook">Записаться</button></dialog><dialog class="dialog" id="bookingDialog"><button aria-label="Закрыть" class="close" data-close="">×</button><p class="kicker">[ запись по телефону ]</p><h3>НАЧНИ С ТРЕНИРОВКИ.</h3><p>Выбери направление и формат, затем позвони в клуб. Онлайн-отправка заявок не подключена.</p><div class="select-list"><label>Направление<select id="bookingSport"><option>Пока не определился</option><option>Бокс</option><option>ММА</option><option>Карате</option><option>Вольная борьба</option><option>Кикбоксинг</option><option>Самбо</option><option>Женский бокс</option></select></label><label>Формат<select id="bookingFormat"><option>Первая тренировка</option><option>Детские занятия</option><option>Групповые занятия</option><option>Персональная тренировка</option></select></label></div><a class="btn" href="tel:+79658893502">Позвонить в клуб</a><button class="btn outline" id="copyBooking">Скопировать текст для записи</button><p class="notice" id="copyStatus" role="status"></p></dialog><dialog class="dialog gallery-modal" id="galleryDialog"><button aria-label="Закрыть" class="close" data-close="">×</button><img alt="Фотография бойцовского клуба Легенда" id="largeImage"/></dialog>
-<script type="module">const menu=document.querySelector('.menu'),nav=document.querySelector('.links');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(innerWidth>920)closeMenu()});const sports={'Бокс':'Работа над ударной техникой, защитой, перемещениями и выносливостью. В клубе также указан женский бокс.','ММА':'Смешанные единоборства объединяют ударные и борцовские техники.','Карате':'Работа над техникой, координацией, контролем движений и дисциплиной.','Вольная борьба':'Борцовская техника, захваты, переводы и контроль соперника.','Кикбоксинг':'Ударная техника руками и ногами, координация и выносливость.','Самбо':'Борцовская техника, броски, захваты и физическая подготовка.'};const sportDialog=document.getElementById('sportDialog'),booking=document.getElementById('bookingDialog'),gallery=document.getElementById('galleryDialog'),sportSelect=document.getElementById('bookingSport');let selected='';function showBooking(s){if(s)sportSelect.value=s;document.getElementById('copyStatus').textContent='';if(!booking.open)booking.showModal()}document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>showBooking(b.dataset.sportBook||'')));document.querySelectorAll('[data-sport]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.sport;document.getElementById('sportTitle').textContent=selected;document.getElementById('sportText').textContent=sports[selected];sportDialog.showModal()}));document.getElementById('sportBook').addEventListener('click',()=>{sportDialog.close();showBooking(selected)});document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('largeImage').src=b.dataset.image;gallery.showModal()}));document.querySelectorAll('dialog').forEach(d=>{d.querySelector('[data-close]').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});document.getElementById('copyBooking').addEventListener('click',async()=>{const t=`Здравствуйте! Хотел(а) бы узнать расписание и стоимость. Направление: ${sportSelect.value}. Формат: ${document.getElementById('bookingFormat').value}.`;const status=document.getElementById('copyStatus');try{await navigator.clipboard.writeText(t);status.textContent='Текст скопирован. Его можно использовать при обращении в клуб.'}catch(e){status.textContent=t}});
+<dialog class="dialog" id="sportDialog" aria-labelledby="sportTitle"><button aria-label="Закрыть" class="close" data-close="">×</button><p class="kicker">[ направление ]</p><h3 id="sportTitle"></h3><p id="sportText"></p><button class="btn" id="sportBook">Записаться</button></dialog><dialog class="dialog" id="bookingDialog" aria-labelledby="bookingTitle"><button aria-label="Закрыть" class="close" data-close="">×</button><p class="kicker">[ запись по телефону ]</p><h3 id="bookingTitle">НАЧНИ С ТРЕНИРОВКИ.</h3><p>Выбери направление и формат, затем позвони в клуб. Онлайн-отправка заявок не подключена.</p><div class="select-list"><label>Направление<select id="bookingSport"><option>Пока не определился</option><option>Бокс</option><option>ММА</option><option>Карате</option><option>Вольная борьба</option><option>Кикбоксинг</option><option>Самбо</option><option>Женский бокс</option></select></label><label>Формат<select id="bookingFormat"><option>Первая тренировка</option><option>Детские занятия</option><option>Групповые занятия</option><option>Персональная тренировка</option></select></label></div><a class="btn" href="tel:+79658893502">Позвонить в клуб</a><button class="btn outline" id="copyBooking">Скопировать текст для записи</button><p class="notice" id="copyStatus" role="status"></p><textarea class="copy-fallback" id="bookingFallback" readonly hidden aria-label="Текст для записи"></textarea></dialog><dialog class="dialog gallery-modal" id="galleryDialog" aria-label="Фотография зала"><button aria-label="Закрыть" class="close" data-close="">×</button><img alt="Фотография бойцовского клуба Легенда" id="largeImage"/></dialog>
+<script type="module">const menu=document.querySelector('.menu'),nav=document.querySelector('.links');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{let open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(innerWidth>920)closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!e.target.closest('.bar'))closeMenu()});const sports={'Бокс':'Работа над ударной техникой, защитой, перемещениями и выносливостью. В клубе также указан женский бокс.','ММА':'Смешанные единоборства объединяют ударные и борцовские техники.','Карате':'Работа над техникой, координацией, контролем движений и дисциплиной.','Вольная борьба':'Борцовская техника, захваты, переводы и контроль соперника.','Кикбоксинг':'Ударная техника руками и ногами, координация и выносливость.','Самбо':'Борцовская техника, броски, захваты и физическая подготовка.'};const sportDialog=document.getElementById('sportDialog'),booking=document.getElementById('bookingDialog'),gallery=document.getElementById('galleryDialog'),sportSelect=document.getElementById('bookingSport');let selected='';function showBooking(s){sportSelect.value=s||'Пока не определился';document.getElementById('copyStatus').textContent='';document.getElementById('bookingFallback').hidden=true;closeMenu();if(!booking.open)booking.showModal()}document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>showBooking(b.dataset.sportBook||'')));document.querySelectorAll('[data-sport]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.sport;document.getElementById('sportTitle').textContent=selected;document.getElementById('sportText').textContent=sports[selected];sportDialog.showModal()}));document.getElementById('sportBook').addEventListener('click',()=>{sportDialog.close();showBooking(selected)});document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{const img=document.getElementById('largeImage');img.src=b.dataset.image;img.alt=b.querySelector('img')?.alt||'Фотография бойцовского клуба Легенда';gallery.showModal()}));document.querySelectorAll('dialog').forEach(d=>{d.querySelector('[data-close]').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});async function copyClubText(message,fallback){
+ fallback.hidden=true;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);return true;}}catch(e){}
+ fallback.value=message;fallback.hidden=false;fallback.focus();fallback.select();fallback.setSelectionRange(0,message.length);
+ let copied=false;try{copied=document.execCommand('copy')}catch(e){}
+ if(copied)fallback.hidden=true;
+ return copied;
+}
+document.getElementById('copyBooking').addEventListener('click',async()=>{const t=`Здравствуйте! Хотел(а) бы узнать расписание и стоимость. Направление: ${sportSelect.value}. Формат: ${document.getElementById('bookingFormat').value}.`;const status=document.getElementById('copyStatus');const copied=await copyClubText(t,document.getElementById('bookingFallback'));status.textContent=copied?'Текст скопирован. Его можно использовать при обращении в клуб.':'Выделите и скопируйте текст вручную.';});
 document.querySelectorAll('.direction-select').forEach(button=>button.addEventListener('click',()=>{
  const selectedCard=button.closest('.direction-card');
  document.querySelectorAll('.direction-card').forEach(card=>{
@@ -1262,49 +1395,38 @@ document.querySelectorAll('.faq-question').forEach(button=>{
   });
 });
 
-// Reviews carousel: swipe/scroll plus plain-text controls (no pagination indicators).
+// Reviews carousel — native touch scrolling in either direction and reachable last card.
 const reviewTrack=document.getElementById('reviewTrack');
 if(reviewTrack){
-  const reviewCards=[...reviewTrack.querySelectorAll('.review-card')];
-  const nearestReview=()=>{
-    const trackLeft=reviewTrack.getBoundingClientRect().left;
-    let nearest=0,best=Infinity;
-    reviewCards.forEach((card,index)=>{
-      const distance=Math.abs(card.getBoundingClientRect().left-trackLeft);
-      if(distance<best){best=distance;nearest=index;}
-    });
-    return nearest;
-  };
-  const stepToReview=(index)=>{
-    const target=Math.max(0,Math.min(reviewCards.length-1,index));
-    const card=reviewCards[target];
-    if(card){
-      const left=card.getBoundingClientRect().left-reviewTrack.getBoundingClientRect().left+reviewTrack.scrollLeft;
-      reviewTrack.scrollTo({left,behavior:'smooth'});
-    }
-  };
-  document.querySelector('[data-review-prev]')?.addEventListener('click',()=>stepToReview(nearestReview()-1));
-  document.querySelector('[data-review-next]')?.addEventListener('click',()=>stepToReview(nearestReview()+1));
-  reviewTrack.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'){e.preventDefault();stepToReview(nearestReview()+1);}
-    if(e.key==='ArrowLeft'){e.preventDefault();stepToReview(nearestReview()-1);}
-  });
+ const cards=[...reviewTrack.querySelectorAll('.review-card')];
+ const prev=document.querySelector('[data-review-prev]'),next=document.querySelector('[data-review-next]');
+ const maxScroll=()=>Math.max(0,reviewTrack.scrollWidth-reviewTrack.clientWidth);
+ const position=card=>card.getBoundingClientRect().left-reviewTrack.getBoundingClientRect().left+reviewTrack.scrollLeft-(parseFloat(getComputedStyle(reviewTrack).paddingLeft)||0);
+ const points=()=>[...new Set([0,...cards.map(c=>Math.round(Math.max(0,Math.min(maxScroll(),position(c))))),maxScroll()])].sort((a,b)=>a-b);
+ function updateReview(){if(prev)prev.disabled=reviewTrack.scrollLeft<=2;if(next)next.disabled=reviewTrack.scrollLeft>=maxScroll()-2}
+ function stepReview(dir){const p=points(),x=reviewTrack.scrollLeft;const target=dir>0?(p.find(v=>v>x+3)??maxScroll()):([...p].reverse().find(v=>v<x-3)??0);reviewTrack.scrollTo({left:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ prev?.addEventListener('click',()=>stepReview(-1));next?.addEventListener('click',()=>stepReview(1));
+ reviewTrack.addEventListener('scroll',updateReview,{passive:true});window.addEventListener('resize',updateReview);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateReview).observe(reviewTrack);
+ reviewTrack.addEventListener('keydown',e=>{if(e.target!==reviewTrack)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepReview(e.key==='ArrowRight'?1:-1)}});
+ updateReview();
 }
 
 // This form does not transmit personal data to a server. It prepares and copies a message locally.
 const leadForm=document.getElementById('leadForm');
 if(leadForm){
+  ['leadName','leadPhone'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.setCustomValidity('')));
   leadForm.addEventListener('submit',async e=>{
     e.preventDefault();
+    const nameInput=document.getElementById('leadName'),phoneInput=document.getElementById('leadPhone');
+    const name=nameInput.value.trim(),phone=phoneInput.value.trim();
+    nameInput.setCustomValidity(name?'':'Укажите имя.');phoneInput.setCustomValidity(/^[+\d\s().-]+$/.test(phone)&&phone.replace(/\D/g,'').length>=7&&phone.replace(/\D/g,'').length<=15?'':'Проверьте номер телефона.');
     if(!leadForm.reportValidity())return;
-    const name=document.getElementById('leadName').value.trim();
-    const phone=document.getElementById('leadPhone').value.trim();
     const sport=document.getElementById('leadSport').value;
     const message=`Здравствуйте! Хочу записаться на тренировку в бойцовский клуб Легенда. Имя: ${name}. Телефон: ${phone}. Направление: ${sport}. Подскажите, пожалуйста, расписание и условия первой тренировки.`;
     const status=document.getElementById('leadStatus');
-    let copied=false;
-    try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);copied=true;}else{const area=document.createElement('textarea');area.value=message;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();copied=document.execCommand('copy');area.remove();}}catch(err){copied=false;}
-    status.textContent=copied?'Текст заявки скопирован. Позвоните в клуб по номеру +7 (965) 889-35-02 и подтвердите запись.':'Не удалось скопировать автоматически. Позвоните в клуб по номеру +7 (965) 889-35-02 — мы поможем с записью.';
+    const copied=await copyClubText(message,document.getElementById('leadFallback'));
+    status.textContent=copied?'Текст заявки скопирован. Позвоните в клуб по номеру +7 (965) 889-35-02 и подтвердите запись.':'Скопируйте текст вручную или позвоните в клуб по номеру +7 (965) 889-35-02.';
   });
 }
 
@@ -1341,4 +1463,32 @@ function coachFromHash(){const i=coachSlides.findIndex(s=>'#'+s.id===location.ha
 document.querySelectorAll('.club-schedule-row').forEach(a=>a.addEventListener('click',()=>{const i=coachSlides.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0)selectCoach(i)}));
 window.addEventListener('hashchange',coachFromHash);
 selectCoach(0,false);coachFromHash();
+
+/* Mobile QA behavior */
+const heroVideo=document.querySelector('.hero-video');
+if(heroVideo){
+ const source=heroVideo.querySelector('source[data-src]');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const saveData=Boolean(navigator.connection?.saveData);
+ let videoVisible=false,videoStarted=false;
+ function syncHeroVideo(){
+   if(reduced.matches||saveData||document.hidden||!videoVisible){heroVideo.pause();return;}
+   if(!videoStarted&&source){source.src=source.dataset.src;heroVideo.load();videoStarted=true;}
+   heroVideo.play()?.catch(()=>{});
+ }
+ if('IntersectionObserver' in window){new IntersectionObserver(entries=>{videoVisible=entries[0].isIntersecting;syncHeroVideo()},{threshold:.08}).observe(heroVideo);}
+ else{videoVisible=true;syncHeroVideo()}
+ document.addEventListener('visibilitychange',syncHeroVideo);
+ if(reduced.addEventListener)reduced.addEventListener('change',syncHeroVideo);
+}
+const mapToggle=document.querySelector('.map-toggle');
+if(mapToggle){const panel=mapToggle.closest('.map-panel');mapToggle.addEventListener('click',()=>{const active=panel.classList.toggle('is-map-active');mapToggle.setAttribute('aria-pressed',String(active));mapToggle.textContent=active?'Выключить карту':'Включить карту'});}
+const coachTouch=document.querySelector('.coach-slides');
+if(coachTouch){
+ let gesture=null;
+ coachTouch.addEventListener('touchstart',e=>{const t=e.touches[0];gesture=e.touches.length===1&&!e.target.closest('button,a,input,select')?{x:t.clientX,y:t.clientY}:null;},{passive:true});
+ coachTouch.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+ coachTouch.addEventListener('touchend',e=>{if(!gesture)return;const t=e.changedTouches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;gesture=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)selectCoach(coachIndex+(dx<0?1:-1));},{passive:true});
+}
+
 </script></body></html>
